@@ -2,23 +2,50 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <title>After School Classes</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartSteps | After-School Learning</title>
     <link rel="stylesheet" href="./style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
     <div id="app">
-        <h1>{{ title }}</h1>
-        <p>{{ message }}</p>
+        <header class="navbar">
 
-        <button v-on:click="showCart = !showCart" v-bind:disabled="cart.length === 0 && !showCart">
-            {{ showCart ? "Back to Lessons" : "Cart (" + cart.length + ")" }}
-        </button>
+    <div class="brand">
+        <div class="brand-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+
+        <div>
+            <h1>{{ title }}</h1>
+            <p>{{ message }}</p>
+        </div>
+    </div>
+
+    <nav class="nav-links">
+        <a href="#" @click="showCart = false">
+            Home
+        </a>
+
+        <a href="#classes" @click="showCart = false">
+            Explore Classes
+        </a>
+    </nav>
+
+    <button
+        class="nav-cart"
+        @click="showCart = !showCart"
+        :disabled="cart.length === 0 && !showCart"
+    >
+        <i class="fa-solid fa-cart-shopping"></i>
+        {{ showCart ? "Back to Lessons" : "Cart (" + cart.length + ")" }}
+    </button>
+
+</header>
 
         <div v-if="!showCart">
-            <h2>Explore Our Classes</h2>
+            <h2 id="classes">Explore Our Classes</h2>
             <p>Discover exciting after-school activities!</p>
 
             <div class="search-container">
@@ -142,8 +169,8 @@
             data() {
                 return {
                     apiBase: API_BASE,
-                    title: "After School Classes",
-                    message: "Explore our exciting after-school lessons!",
+                    title: "SmartSteps",
+                    message: "Explore, Learn, Grow!",
                     lessons: [],
                     showCart: false,
                     customerName: "",
