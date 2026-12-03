@@ -116,9 +116,13 @@
             </div>
 
             <div class="lesson-grid">
-                <div class="lesson-card" v-for="lesson in sortedLessons" :key="lesson.id"><img v-if="lesson.image"
-                        :src="apiBase + '/images/' + lesson.image" :alt="lesson.topic" class="lesson-image">
-                    <div class="lesson-icon">
+                <div class="lesson-card" v-for="lesson in sortedLessons" :key="lesson.id">
+                    <img v-if="lesson.image"
+                        :src="apiBase + '/images/' + lesson.image"
+                         :alt="lesson.topic"
+                          class="lesson-image"
+>
+                    <div v-else class="lesson-icon">
                         <i class="fa-solid fa-book-open"></i>
                     </div>
 
