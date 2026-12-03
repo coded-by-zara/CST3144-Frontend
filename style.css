@@ -414,3 +414,70 @@ html {
         height: 240px;
     }
 }
+
+/* =========================
+   SmartSteps Website Footer
+   ========================= */
+
+.site-footer {
+    background: #243D36;
+    color: #FFF8EB;
+    margin-top: 60px;
+    padding: 45px 30px 20px;
+    border-radius: 15px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1.3fr;
+    gap: 35px;
+}
+
+.site-footer h2,
+.site-footer h3 {
+    color: #E5B98E;
+    margin-bottom: 15px;
+}
+
+.site-footer p {
+    color: #FFF8EB;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer-links a {
+    display: block;
+    color: #FFF8EB;
+    text-decoration: none;
+    margin-bottom: 12px;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #E5B98E;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    margin-top: 30px;
+    padding-top: 20px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    font-size: 12px;
+    margin: 5px 0;
+}
+
+/* Responsive footer */
+
+@media (max-width: 768px) {
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .site-footer {
+        padding: 30px 20px 15px;
+    }
+}
