@@ -511,3 +511,135 @@ html {
 .status-message button {
     margin-top: 15px;
 }
+
+/* SmartSteps Shopping Cart */
+
+.cart-page {
+    max-width: 900px;
+    margin: 35px auto;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #FFFFFF;
+    padding: 20px;
+    margin-bottom: 18px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.cart-image {
+    width: 110px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.cart-item-details {
+    flex: 1;
+}
+
+.cart-item-details h3 {
+    color: #243D36;
+    margin: 0 0 8px;
+}
+
+.cart-price {
+    color: #2E8B75;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.remove-btn {
+    background: #FBECE7;
+    color: #A65D48;
+}
+
+.remove-btn:hover {
+    background: #F3D8CF;
+}
+
+/* SmartSteps Checkout */
+
+.checkout-panel {
+    background: #FFFFFF;
+    padding: 30px;
+    margin-top: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.order-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #FFF8EB;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.order-total strong {
+    color: #2E8B75;
+    font-size: 26px;
+}
+
+.checkout-field {
+    margin-bottom: 20px;
+}
+
+.checkout-field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.checkout-field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 1px solid #D8D8D8;
+    border-radius: 8px;
+}
+
+.checkout-field input:focus {
+    outline: 2px solid #2E8B75;
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+    border-radius: 10px;
+}
+
+.order-success {
+    background: #E6F4EC;
+    color: #246B50;
+    padding: 18px;
+    border-radius: 10px;
+    text-align: center;
+    margin-top: 20px;
+}
+@media (max-width: 600px) {
+    .cart-item {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .cart-image {
+        width: 80px;
+        height: 80px;
+    }
+
+    .remove-btn {
+        width: 100%;
+    }
+
+    .checkout-panel {
+        padding: 20px;
+    }
+}
