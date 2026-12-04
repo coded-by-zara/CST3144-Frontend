@@ -3,7 +3,7 @@
 
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SmartSteps | After-School Learning</title>
+    <title>SmartSteps | After-School Learning</title>
     <link rel="stylesheet" href="./style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
@@ -12,67 +12,62 @@
     <div id="app">
         <header class="navbar">
 
-    <div class="brand">
-        <div class="brand-icon">
-            <i class="fa-solid fa-graduation-cap"></i>
-        </div>
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
 
-        <div>
-            <h1>{{ title }}</h1>
-            <p>{{ message }}</p>
-        </div>
-    </div>
+                <div>
+                    <h1>{{ title }}</h1>
+                    <p>{{ message }}</p>
+                </div>
+            </div>
 
-    <nav class="nav-links">
-        <a href="#" @click="showCart = false">
-            Home
-        </a>
+            <nav class="nav-links">
+                <a href="#" @click="showCart = false">
+                    Home
+                </a>
 
-        <a href="#classes" @click="showCart = false">
-            Explore Classes
-        </a>
-    </nav>
+                <a href="#classes" @click="showCart = false">
+                    Explore Classes
+                </a>
+            </nav>
 
-    <button
-        class="nav-cart"
-        @click="showCart = !showCart"
-        :disabled="cart.length === 0 && !showCart"
-    >
-        <i class="fa-solid fa-cart-shopping"></i>
-        {{ showCart ? "Back to Lessons" : "Cart (" + cart.length + ")" }}
-    </button>
+            <button class="nav-cart" @click="showCart = !showCart" :disabled="cart.length === 0 && !showCart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                {{ showCart ? "Back to Lessons" : "Cart (" + cart.length + ")" }}
+            </button>
 
-</header>
+        </header>
 
         <div v-if="!showCart">
-<section class="hero">
-    <div class="hero-content">
-        <span class="hero-tagline">
-            LEARN. EXPLORE. GROW.
-        </span>
+            <section class="hero">
+                <div class="hero-content">
+                    <span class="hero-tagline">
+                        LEARN. EXPLORE. GROW.
+                    </span>
 
-        <h2>
-            Small steps today.
-            Brighter futures tomorrow.
-        </h2>
+                    <h2>
+                        Small steps today.
+                        Brighter futures tomorrow.
+                    </h2>
 
-        <p>
-            Discover exciting after-school classes
-            that inspire curiosity, creativity
-            and confidence.
-        </p>
+                    <p>
+                        Discover exciting after-school classes
+                        that inspire curiosity, creativity
+                        and confidence.
+                    </p>
 
-        <a href="#classes" class="hero-btn">
-            Explore Our Classes
-            <i class="fa-solid fa-arrow-right"></i>
-        </a>
-    </div>
+                    <a href="#classes" class="hero-btn">
+                        Explore Our Classes
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
 
-    <div class="hero-image">
-        <img src="./images/hero.jpg"
-             alt="Children enjoying after-school learning">
-    </div>
-</section>
+                <div class="hero-image">
+                    <img src="./images/hero.jpg" alt="Children enjoying after-school learning">
+                </div>
+            </section>
 
             <h2 id="classes">Explore Our Classes</h2>
             <p>Discover exciting after-school activities!</p>
@@ -91,7 +86,7 @@
                     <option value="">All Teachers</option>
 
                     <option v-for="teacher in teachers" :key="teacher.id" :value="teacher.id">
-                        {{ teacher.name }}
+                        {{ teacher.firstName }} {{ teacher.lastName }}
                     </option>
                 </select>
             </div>
@@ -116,34 +111,31 @@
             </div>
 
             <!-- Loading message -->
-<div v-if="isLoading" class="status-message">
-    <i class="fa-solid fa-spinner fa-spin"></i>
-    <h3>Finding exciting classes for you...</h3>
-    <p>Please wait a moment.</p>
-</div>
+            <div v-if="isLoading" class="status-message">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                <h3>Finding exciting classes for you...</h3>
+                <p>Please wait a moment.</p>
+            </div>
 
-<!-- Error message -->
-<div v-else-if="loadingError" class="status-message">
-    <i class="fa-solid fa-circle-exclamation"></i>
-    <h3>Unable to load classes</h3>
-    <p>Please check your connection and try again.</p>
-    <button @click="fetchLessons">Try Again</button>
-</div>
+            <!-- Error message -->
+            <div v-else-if="loadingError" class="status-message">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <h3>Unable to load classes</h3>
+                <p>Please check your connection and try again.</p>
+                <button @click="fetchLessons">Try Again</button>
+            </div>
 
-<!-- No matching lessons -->
-<div v-else-if="sortedLessons.length === 0" class="status-message">
-    <i class="fa-solid fa-magnifying-glass"></i>
-    <h3>No classes found</h3>
-    <p>Try a different search or teacher.</p>
-</div>
+            <!-- No matching lessons -->
+            <div v-else-if="sortedLessons.length === 0" class="status-message">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <h3>No classes found</h3>
+                <p>Try a different search or teacher.</p>
+            </div>
 
             <div v-else class="lesson-grid">
                 <div class="lesson-card" v-for="lesson in sortedLessons" :key="lesson.id">
-                    <img v-if="lesson.image"
-                        :src="apiBase + '/images/' + lesson.image"
-                         :alt="lesson.topic"
-                          class="lesson-image"
->
+                    <img v-if="lesson.image" :src="apiBase + '/images/' + lesson.image" :alt="lesson.topic"
+                        class="lesson-image">
                     <div v-else class="lesson-icon">
                         <i class="fa-solid fa-book-open"></i>
                     </div>
@@ -182,107 +174,95 @@
 
             <div class="cart-item" v-for="(lessonId, index) in cart" :key="index">
 
-    <img v-if="getLesson(lessonId).image"
-         :src="apiBase + '/images/' + getLesson(lessonId).image"
-         :alt="getLesson(lessonId).topic"
-         class="cart-image">
+                <img v-if="getLesson(lessonId).image" :src="apiBase + '/images/' + getLesson(lessonId).image"
+                    :alt="getLesson(lessonId).topic" class="cart-image">
 
-    <div class="cart-item-details">
-        <h3>{{ getLesson(lessonId).topic }}</h3>
-        <p>{{ getLesson(lessonId).location }}</p>
-        <p class="cart-price">
-            £{{ getLesson(lessonId).price.toFixed(2) }}
-        </p>
-    </div>
+                <div class="cart-item-details">
+                    <h3>{{ getLesson(lessonId).topic }}</h3>
+                    <p>{{ getLesson(lessonId).location }}</p>
+                    <p class="cart-price">
+                        £{{ getLesson(lessonId).price.toFixed(2) }}
+                    </p>
+                </div>
 
-    <button class="remove-btn"
-            v-on:click="removeFromCart(index)"
-            :disabled="isSubmitting">
-        <i class="fa-solid fa-trash"></i>
-        Remove
-    </button>
+                <button class="remove-btn" v-on:click="removeFromCart(index)" :disabled="isSubmitting">
+                    <i class="fa-solid fa-trash"></i>
+                    Remove
+                </button>
 
-</div>
-<div class="checkout-panel">
+            </div>
+            <div class="checkout-panel">
 
-    <h2>Order Summary</h2>
+                <h2>Order Summary</h2>
 
-    <div class="order-total">
-        <span>Total</span>
-        <strong>£{{ cartTotal.toFixed(2) }}</strong>
-    </div>
+                <div class="order-total">
+                    <span>Total</span>
+                    <strong>£{{ cartTotal.toFixed(2) }}</strong>
+                </div>
 
-    <h2>Checkout Details</h2>
+                <h2>Checkout Details</h2>
 
-    <div class="checkout-field">
-        <label for="customerName">Full Name:</label>
-        <input id="customerName"
-               type="text"
-               v-model="customerName"
-               placeholder="Enter your full name">
-    </div>
+                <div class="checkout-field">
+                    <label for="customerName">Full Name:</label>
+                    <input id="customerName" type="text" v-model="customerName" placeholder="Enter your full name">
+                </div>
 
-    <div class="checkout-field">
-        <label for="customerPhone">Phone Number:</label>
-        <input id="customerPhone"
-               type="tel"
-               v-model="customerPhone"
-               placeholder="Enter your phone number">
-    </div>
+                <div class="checkout-field">
+                    <label for="customerPhone">Phone Number:</label>
+                    <input id="customerPhone" type="tel" v-model="customerPhone" placeholder="Enter your phone number">
+                </div>
 
-    <button class="checkout-btn"
-            v-on:click="checkout"
-            :disabled="!isCheckoutValid || isSubmitting">
-        <i class="fa-solid fa-check-circle"></i>
-        {{ isSubmitting ? "Processing..." : "Confirm Booking" }}
-    </button>
+                <button class="checkout-btn" v-on:click="checkout" :disabled="!isCheckoutValid || isSubmitting">
+                    <i class="fa-solid fa-check-circle"></i>
+                    {{ isSubmitting ? "Processing..." : "Confirm Booking" }}
+                </button>
 
-    <p v-if="orderConfirmed" class="order-success">
-        <i class="fa-solid fa-circle-check"></i>
-        Thank you! Your order has been placed successfully.
-    </p>
+                <p v-if="orderConfirmed" class="order-success">
+                    <i class="fa-solid fa-circle-check"></i>
+                    Thank you! Your order has been placed successfully.
+                </p>
 
-</div>
-           
+            </div>
+
         </div>
 
 
         <footer class="site-footer">
-    <div class="footer-content">
+            <div class="footer-content">
 
-        <div class="footer-brand">
-            <h2>
-                <i class="fa-solid fa-graduation-cap"></i>
-                SmartSteps
-            </h2>
-            <p>Learn. Explore. Grow.</p>
-            <p>Small steps today. Brighter futures tomorrow.</p>
-        </div>
+                <div class="footer-brand">
+                    <h2>
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        SmartSteps
+                    </h2>
+                    <p>Learn. Explore. Grow.</p>
+                    <p>Small steps today. Brighter futures tomorrow.</p>
+                </div>
 
-        <div class="footer-links">
-            <h3>Quick Links</h3>
-            <a href="#" @click="showCart = false">Home</a>
-            <a href="#classes" @click="showCart = false">
-                Explore Classes
-            </a>
-        </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <a href="#" @click="showCart = false">Home</a>
+                    <a href="#classes" @click="showCart = false">
+                        Explore Classes
+                    </a>
+                </div>
 
-        <div class="footer-about">
-            <h3>About SmartSteps</h3>
-            <p>
-                Discover inspiring after-school activities
-                that encourage creativity, curiosity
-                and confidence.
-            </p>
-        </div>
+                <div class="footer-about">
+                    <h3>About SmartSteps</h3>
+                    <p>
+                        Discover inspiring after-school activities
+                        that encourage creativity, curiosity
+                        and confidence.
+                    </p>
+                </div>
 
-    </div>
+            </div>
 
-    <div class="footer-bottom">
-        <p>&copy; 2026 SmartSteps. All rights reserved.</p>
-        <p>Designed for learning. Built for the future.</p>
-    </div>
-</footer>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SmartSteps. All rights reserved.</p>
+                <p>Designed for learning. Built for the future.</p>
+            </div>
+        </footer>
 
     </div>
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
@@ -402,30 +382,30 @@
                         this.isSubmitting = false;
                     }
                 },
-             async fetchLessons() {
-    this.isLoading = true;
-    this.loadingError = false;
+                async fetchLessons() {
+                    this.isLoading = true;
+                    this.loadingError = false;
 
-    try {
-        const response = await fetch(`${API_BASE}/lessons`);
+                    try {
+                        const response = await fetch(`${API_BASE}/lessons`);
 
-        if (!response.ok) {
-            throw new Error("Failed to fetch lessons");
-        }
+                        if (!response.ok) {
+                            throw new Error("Failed to fetch lessons");
+                        }
 
-        this.lessons = await response.json();
+                        this.lessons = await response.json();
 
-        console.log("Lessons loaded from MongoDB:", this.lessons);
+                        console.log("Lessons loaded from MongoDB:", this.lessons);
 
-    } catch (error) {
-        this.loadingError = true;
-        console.error("Error loading lessons:", error);
+                    } catch (error) {
+                        this.loadingError = true;
+                        console.error("Error loading lessons:", error);
 
-    } finally {
-        this.isLoading = false;
-    }
-},
-                
+                    } finally {
+                        this.isLoading = false;
+                    }
+                },
+
 
                 async searchLessons() {
                     const requestId = ++this.searchRequestId;
@@ -506,7 +486,9 @@
                         teacher => teacher.id === teacherId
                     );
 
-                    return teacher ? teacher.name : "Not assigned";
+                    return teacher
+                        ? `${teacher.firstName} ${teacher.lastName}`
+                        : "Not assigned";
                 },
             },
 
