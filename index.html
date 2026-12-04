@@ -115,7 +115,29 @@
                 </select>
             </div>
 
-            <div class="lesson-grid">
+            <!-- Loading message -->
+<div v-if="isLoading" class="status-message">
+    <i class="fa-solid fa-spinner fa-spin"></i>
+    <h3>Finding exciting classes for you...</h3>
+    <p>Please wait a moment.</p>
+</div>
+
+<!-- Error message -->
+<div v-else-if="loadingError" class="status-message">
+    <i class="fa-solid fa-circle-exclamation"></i>
+    <h3>Unable to load classes</h3>
+    <p>Please check your connection and try again.</p>
+    <button @click="fetchLessons">Try Again</button>
+</div>
+
+<!-- No matching lessons -->
+<div v-else-if="sortedLessons.length === 0" class="status-message">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <h3>No classes found</h3>
+    <p>Try a different search or teacher.</p>
+</div>
+
+            <div v-else class="lesson-grid">
                 <div class="lesson-card" v-for="lesson in sortedLessons" :key="lesson.id">
                     <img v-if="lesson.image"
                         :src="apiBase + '/images/' + lesson.image"
@@ -243,6 +265,8 @@
                     title: "SmartSteps",
                     message: "Explore, Learn, Grow!",
                     lessons: [],
+                    isLoading: true,
+                    loadingError: false,
                     showCart: false,
                     customerName: "",
                     customerPhone: "",
@@ -346,21 +370,30 @@
                         this.isSubmitting = false;
                     }
                 },
-                async fetchLessons() {
-                    try {
-                        const response = await fetch(`${API_BASE}/lessons`);
+             async fetchLessons() {
+    this.isLoading = true;
+    this.loadingError = false;
 
-                        if (!response.ok) {
-                            throw new Error("Failed to fetch lessons");
-                        }
+    try {
+        const response = await fetch(`${API_BASE}/lessons`);
 
-                        this.lessons = await response.json();
+        if (!response.ok) {
+            throw new Error("Failed to fetch lessons");
+        }
 
-                        console.log("Lessons loaded from MongoDB:", this.lessons);
-                    } catch (error) {
-                        console.error("Error loading lessons:", error);
-                    }
-                },
+        this.lessons = await response.json();
+
+        console.log("Lessons loaded from MongoDB:", this.lessons);
+
+    } catch (error) {
+        this.loadingError = true;
+        console.error("Error loading lessons:", error);
+
+    } finally {
+        this.isLoading = false;
+    }
+},
+                
 
                 async searchLessons() {
                     const requestId = ++this.searchRequestId;
